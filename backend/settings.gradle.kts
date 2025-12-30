@@ -1,4 +1,4 @@
-rootProject.name = "azathoth-website"
+rootProject.name = "azathoth-website-backend"
 
 // Plugin Management
 pluginManagement {
@@ -15,9 +15,6 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-
-// Website Modules
-include(":backend")
 
 // Enable Type-Safe Project Accessors
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")

@@ -20,6 +20,14 @@ interface MarketState {
   }
 }
 
+/**
+ * 获取 API 基础 URL
+ */
+function getApiBase(): string {
+  const config = useRuntimeConfig()
+  return config.public.apiBase as string || '/api'
+}
+
 export const useMarketStore = defineStore('market', {
   state: (): MarketState => ({
     resources: [],
@@ -59,7 +67,7 @@ export const useMarketStore = defineStore('market', {
           success: boolean
           resources: MarketResource[]
           pagination: Pagination
-        }>(`/api/market/resources?${params}`)
+        }>(`${getApiBase()}/market/resources?${params}`)
 
         if (result.success) {
           this.resources = result.resources
@@ -78,7 +86,7 @@ export const useMarketStore = defineStore('market', {
         const result = await $fetch<{
           success: boolean
           resource: MarketResource
-        }>(`/api/market/resources/${resourceId}`)
+        }>(`${getApiBase()}/market/resources/${resourceId}`)
 
         if (result.success) {
           this.currentResource = result.resource
@@ -96,7 +104,7 @@ export const useMarketStore = defineStore('market', {
         const result = await $fetch<{
           success: boolean
           resource: MarketResource
-        }>(`/api/market/resources/slug/${slug}`)
+        }>(`${getApiBase()}/market/resources/slug/${slug}`)
 
         if (result.success) {
           this.currentResource = result.resource
@@ -117,7 +125,7 @@ export const useMarketStore = defineStore('market', {
         const result = await $fetch<{
           success: boolean
           resources: MarketResource[]
-        }>(`/api/market/popular?${params}`)
+        }>(`${getApiBase()}/market/popular?${params}`)
 
         return result.success ? result.resources : []
       } catch (error) {
@@ -135,7 +143,7 @@ export const useMarketStore = defineStore('market', {
         const result = await $fetch<{
           success: boolean
           resources: MarketResource[]
-        }>(`/api/market/latest?${params}`)
+        }>(`${getApiBase()}/market/latest?${params}`)
 
         return result.success ? result.resources : []
       } catch (error) {
@@ -170,7 +178,7 @@ export const useMarketStore = defineStore('market', {
         const result = await $fetch<{
           success: boolean
           resources: MarketResource[]
-        }>(`/api/market/users/${authStore.user.userId}/resources`, {
+        }>(`${getApiBase()}/market/users/${authStore.user.userId}/resources`, {
           headers: {
             Authorization: `Bearer ${authStore.token?.accessToken}`,
           },
@@ -205,7 +213,7 @@ export const useMarketStore = defineStore('market', {
           success: boolean
           resource?: MarketResource
           error?: { code: string; message: string }
-        }>('/api/market/resources', {
+        }>(`${getApiBase()}/market/resources`, {
           method: 'POST',
           body: data,
           headers: {
@@ -242,7 +250,7 @@ export const useMarketStore = defineStore('market', {
           success: boolean
           resource?: MarketResource
           error?: { code: string; message: string }
-        }>(`/api/market/resources/${resourceId}`, {
+        }>(`${getApiBase()}/market/resources/${resourceId}`, {
           method: 'PATCH',
           body: data,
           headers: {
@@ -275,7 +283,7 @@ export const useMarketStore = defineStore('market', {
 
       this.submitting = true
       try {
-        const result = await $fetch<{ success: boolean }>(`/api/market/resources/${resourceId}`, {
+        const result = await $fetch<{ success: boolean }>(`${getApiBase()}/market/resources/${resourceId}`, {
           method: 'DELETE',
           headers: {
             Authorization: `Bearer ${authStore.token.accessToken}`,
@@ -315,7 +323,7 @@ export const useMarketStore = defineStore('market', {
           success: boolean
           version?: { version: string; changelog: string; downloadUrl: string }
           error?: { code: string; message: string }
-        }>(`/api/market/resources/${resourceId}/versions`, {
+        }>(`${getApiBase()}/market/resources/${resourceId}/versions`, {
           method: 'POST',
           body: formData,
           headers: {
@@ -345,7 +353,7 @@ export const useMarketStore = defineStore('market', {
           success: boolean
           reviews: ResourceReview[]
           pagination: Pagination
-        }>(`/api/market/resources/${resourceId}/reviews?page=${page}&pageSize=${pageSize}`)
+        }>(`${getApiBase()}/market/resources/${resourceId}/reviews?page=${page}&pageSize=${pageSize}`)
 
         if (result.success) {
           this.reviews = result.reviews
@@ -368,7 +376,7 @@ export const useMarketStore = defineStore('market', {
           success: boolean
           review?: ResourceReview
           error?: { code: string; message: string }
-        }>(`/api/market/resources/${resourceId}/reviews`, {
+        }>(`${getApiBase()}/market/resources/${resourceId}/reviews`, {
           method: 'POST',
           body: { rating, content },
           headers: {
@@ -398,7 +406,7 @@ export const useMarketStore = defineStore('market', {
           success: boolean
           review?: ResourceReview
           error?: { code: string; message: string }
-        }>(`/api/market/reviews/${reviewId}/reply`, {
+        }>(`${getApiBase()}/market/reviews/${reviewId}/reply`, {
           method: 'POST',
           body: { reply },
           headers: {
@@ -426,7 +434,7 @@ export const useMarketStore = defineStore('market', {
       if (!authStore.token) return { success: false, error: '请先登录' }
 
       try {
-        const result = await $fetch<{ success: boolean }>(`/api/market/reviews/${reviewId}/helpful`, {
+        const result = await $fetch<{ success: boolean }>(`${getApiBase()}/market/reviews/${reviewId}/helpful`, {
           method: 'POST',
           headers: {
             Authorization: `Bearer ${authStore.token.accessToken}`,

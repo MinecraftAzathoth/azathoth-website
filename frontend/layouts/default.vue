@@ -197,9 +197,9 @@
           <div>
             <h4 class="text-white font-semibold mb-4">{{ $t('footer.support') }}</h4>
             <ul class="space-y-2 text-sm">
-              <li><NuxtLink to="/about" class="hover:text-white">{{ $t('footer.about') }}</NuxtLink></li>
-              <li><NuxtLink to="/terms" class="hover:text-white">{{ $t('footer.terms') }}</NuxtLink></li>
-              <li><NuxtLink to="/privacy" class="hover:text-white">{{ $t('footer.privacy') }}</NuxtLink></li>
+              <li><span class="cursor-not-allowed opacity-50">{{ $t('footer.about') }}</span></li>
+              <li><span class="cursor-not-allowed opacity-50">{{ $t('footer.terms') }}</span></li>
+              <li><span class="cursor-not-allowed opacity-50">{{ $t('footer.privacy') }}</span></li>
             </ul>
           </div>
         </div>

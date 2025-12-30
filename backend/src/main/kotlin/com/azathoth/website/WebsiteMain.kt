@@ -10,7 +10,6 @@ import io.ktor.serialization.kotlinx.json.*
 import io.ktor.server.application.*
 import io.ktor.server.auth.*
 import io.ktor.server.auth.jwt.*
-import io.ktor.server.engine.*
 import io.ktor.server.netty.*
 import io.ktor.server.plugins.contentnegotiation.*
 import io.ktor.server.plugins.cors.routing.*
@@ -19,7 +18,6 @@ import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import kotlinx.serialization.json.Json
 import org.jetbrains.exposed.v1.jdbc.Database
-import org.jetbrains.exposed.v1.jdbc.SchemaUtils
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import org.jetbrains.exposed.v1.migration.jdbc.MigrationUtils
 
@@ -33,16 +31,17 @@ private val logger = KotlinLogging.logger {}
  * - 开发者市场后端
  * - 项目生成器服务
  */
-fun main() {
+fun main(args: Array<String>) {
     logger.info { "Starting Azathoth Website Backend" }
+    EngineMain.main(args)
+}
 
-    embeddedServer(Netty, port = 8080) {
-        configurePlugins()
-        configureSecurity()
-        configureDatabase()
-        configureRouting()
-        configureMarketRoutes()
-    }.start(wait = true)
+fun Application.module() {
+    configurePlugins()
+    configureSecurity()
+    configureDatabase()
+    configureRouting()
+    configureMarketRoutes()
 }
 
 fun Application.configurePlugins() {
@@ -82,9 +81,9 @@ fun Application.configurePlugins() {
 }
 
 fun Application.configureSecurity() {
-    val jwtSecret = environment.config.propertyOrNull("jwt.secret")?.getString() ?: "dev-secret-key"
-    val jwtIssuer = environment.config.propertyOrNull("jwt.issuer")?.getString() ?: "azathoth"
-    val jwtRealm = environment.config.propertyOrNull("jwt.realm")?.getString() ?: "azathoth"
+    val jwtSecret = environment.config.property("jwt.secret").getString()
+    val jwtIssuer = environment.config.property("jwt.issuer").getString()
+    val jwtRealm = environment.config.property("jwt.realm").getString()
 
     install(Authentication) {
         jwt("jwt") {
@@ -109,14 +108,14 @@ fun Application.configureSecurity() {
 }
 
 fun Application.configureDatabase() {
-    val jdbcUrl = environment.config.propertyOrNull("database.url")?.getString()
-        ?: "jdbc:postgresql://localhost:5432/azathoth"
-    val user = environment.config.propertyOrNull("database.user")?.getString() ?: "azathoth"
-    val password = environment.config.propertyOrNull("database.password")?.getString() ?: "azathoth"
+    val jdbcUrl = environment.config.property("database.url").getString()
+    val driver = environment.config.property("database.driver").getString()
+    val user = environment.config.property("database.user").getString()
+    val password = environment.config.property("database.password").getString()
 
     Database.connect(
         url = jdbcUrl,
-        driver = "org.postgresql.Driver",
+        driver = driver,
         user = user,
         password = password
     )

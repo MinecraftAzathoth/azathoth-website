@@ -7,9 +7,6 @@ kotlin-serialization = "1.10.0-RC"
 # Java
 java = "25"
 
-# Build Tools
-shadow = "9.3.0"
-
 # Ktor
 ktor = "3.3.3"
 
@@ -121,4 +118,4 @@ logging = [
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
-shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
+ktor = { id = "io.ktor.plugin", version.ref = "ktor" }

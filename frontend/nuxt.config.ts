@@ -18,6 +18,13 @@ export default defineNuxtConfig({
     strict: true,
   },
 
+  // 运行时配置
+  runtimeConfig: {
+    public: {
+      apiBase: 'http://localhost:8080/api', // 后端 API 地址
+    },
+  },
+
   colorMode: {
     classSuffix: '',
   },
@@ -26,11 +33,8 @@ export default defineNuxtConfig({
     locales: ['zh', 'en'],
     defaultLocale: 'zh',
     vueI18n: './i18n.config.ts',
-  },
-
-  content: {
-    highlight: {
-      theme: 'github-dark',
+    bundle: {
+      optimizeTranslationDirective: false, // 禁用即将废弃的功能
     },
   },
 
