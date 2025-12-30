@@ -1,7 +1,9 @@
 # 项目排除路径
+/.idea/
 /.gradle/
 /backend/build/
 /backend/build/classes/kotlin/main/
+*.sqlite
 
 ## Kotlin/Java
 kotlin-js-store/
