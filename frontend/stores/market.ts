@@ -205,7 +205,7 @@ export const useMarketStore = defineStore('market', {
       tags: string[]
     }) {
       const authStore = useAuthStore()
-      if (!authStore.token) return { success: false, error: '请先登录' }
+      if (!authStore.token) return { success: false, error: 'LOGIN_REQUIRED' }
 
       this.submitting = true
       try {
@@ -225,7 +225,7 @@ export const useMarketStore = defineStore('market', {
           this.myResources.unshift(result.resource)
           return { success: true, resource: result.resource }
         }
-        return { success: false, error: result.error?.message || '创建失败' }
+        return { success: false, error: result.error?.message || 'CREATE_FAILED' }
       } catch (error: any) {
         return { success: false, error: error.message }
       } finally {
@@ -242,7 +242,7 @@ export const useMarketStore = defineStore('market', {
       tags?: string[]
     }) {
       const authStore = useAuthStore()
-      if (!authStore.token) return { success: false, error: '请先登录' }
+      if (!authStore.token) return { success: false, error: 'LOGIN_REQUIRED' }
 
       this.submitting = true
       try {
@@ -269,7 +269,7 @@ export const useMarketStore = defineStore('market', {
           }
           return { success: true, resource: result.resource }
         }
-        return { success: false, error: result.error?.message || '更新失败' }
+        return { success: false, error: result.error?.message || 'UPDATE_FAILED' }
       } catch (error: any) {
         return { success: false, error: error.message }
       } finally {
@@ -279,7 +279,7 @@ export const useMarketStore = defineStore('market', {
 
     async deleteResource(resourceId: string) {
       const authStore = useAuthStore()
-      if (!authStore.token) return { success: false, error: '请先登录' }
+      if (!authStore.token) return { success: false, error: 'LOGIN_REQUIRED' }
 
       this.submitting = true
       try {
@@ -294,7 +294,7 @@ export const useMarketStore = defineStore('market', {
           this.myResources = this.myResources.filter((r) => r.resourceId !== resourceId)
           return { success: true }
         }
-        return { success: false, error: '删除失败' }
+        return { success: false, error: 'DELETE_FAILED' }
       } catch (error: any) {
         return { success: false, error: error.message }
       } finally {
@@ -309,7 +309,7 @@ export const useMarketStore = defineStore('market', {
       file: File
     }) {
       const authStore = useAuthStore()
-      if (!authStore.token) return { success: false, error: '请先登录' }
+      if (!authStore.token) return { success: false, error: 'LOGIN_REQUIRED' }
 
       this.submitting = true
       try {
@@ -336,7 +336,7 @@ export const useMarketStore = defineStore('market', {
           await this.fetchResource(resourceId)
           return { success: true, version: result.version }
         }
-        return { success: false, error: result.error?.message || '发布失败' }
+        return { success: false, error: result.error?.message || 'PUBLISH_FAILED' }
       } catch (error: any) {
         return { success: false, error: error.message }
       } finally {
@@ -368,7 +368,7 @@ export const useMarketStore = defineStore('market', {
 
     async createReview(resourceId: string, rating: number, content: string) {
       const authStore = useAuthStore()
-      if (!authStore.token) return { success: false, error: '请先登录' }
+      if (!authStore.token) return { success: false, error: 'LOGIN_REQUIRED' }
 
       this.submitting = true
       try {
@@ -388,7 +388,7 @@ export const useMarketStore = defineStore('market', {
           this.reviews.unshift(result.review)
           return { success: true, review: result.review }
         }
-        return { success: false, error: result.error?.message || '评论失败' }
+        return { success: false, error: result.error?.message || 'REVIEW_FAILED' }
       } catch (error: any) {
         return { success: false, error: error.message }
       } finally {
@@ -398,7 +398,7 @@ export const useMarketStore = defineStore('market', {
 
     async replyToReview(reviewId: string, reply: string) {
       const authStore = useAuthStore()
-      if (!authStore.token) return { success: false, error: '请先登录' }
+      if (!authStore.token) return { success: false, error: 'LOGIN_REQUIRED' }
 
       this.submitting = true
       try {
@@ -421,7 +421,7 @@ export const useMarketStore = defineStore('market', {
           }
           return { success: true }
         }
-        return { success: false, error: result.error?.message || '回复失败' }
+        return { success: false, error: result.error?.message || 'REPLY_FAILED' }
       } catch (error: any) {
         return { success: false, error: error.message }
       } finally {
@@ -431,7 +431,7 @@ export const useMarketStore = defineStore('market', {
 
     async markReviewHelpful(reviewId: string) {
       const authStore = useAuthStore()
-      if (!authStore.token) return { success: false, error: '请先登录' }
+      if (!authStore.token) return { success: false, error: 'LOGIN_REQUIRED' }
 
       try {
         const result = await $fetch<{ success: boolean }>(`${getApiBase()}/market/reviews/${reviewId}/helpful`, {

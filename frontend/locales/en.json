@@ -119,6 +119,7 @@
       "deleteConfirmMessage": "Are you sure you want to delete \"{name}\"? This action cannot be undone.",
       "confirmDelete": "Confirm Delete",
       "fileRequired": "Please select a file to upload",
+      "changelogPlaceholder": "Describe the changes in this version",
       "publishFailed": "Publish failed",
       "status": {
         "DRAFT": "Draft",
@@ -357,6 +358,8 @@
       "confirmPassword": "Confirm Password",
       "inviteCode": "Invite Code (optional)",
       "submit": "Register",
+      "failed": "Registration failed",
+      "passwordMismatch": "Passwords do not match",
       "hasAccount": "Already have an account?",
       "login": "Login now"
     },
@@ -368,6 +371,38 @@
       "sent": "A reset link has been sent to your email",
       "backToLogin": "Back to Login",
       "error": "Failed to send, please try again later"
+    }
+  },
+  "wiki": {
+    "sidebar": {
+      "title": "API Docs",
+      "overview": "Overview",
+      "auth": "Auth Module",
+      "market": "Market Module",
+      "payment": "Payment Module",
+      "generator": "Generator Module",
+      "forum": "Forum Module",
+      "review": "Review Module"
+    },
+    "index": {
+      "title": "API Documentation",
+      "subtitle": "Welcome to the Azathoth API documentation. Here you can find detailed descriptions of all API endpoints.",
+      "quickStart": "Quick Start",
+      "baseUrlDesc": "All API requests should be sent to the base URL:",
+      "authentication": "Authentication",
+      "authDesc": "Most API endpoints require authentication. Include a Bearer Token in the request header:",
+      "responseFormat": "Response Format",
+      "responseDesc": "All API responses are in JSON format:",
+      "errorHandling": "Error Handling",
+      "errorDesc": "When a request fails, the API returns error information:",
+      "modules": {
+        "auth": "User registration, login, token management and other authentication endpoints",
+        "market": "Resource search, publishing, download, reviews and other marketplace endpoints",
+        "payment": "Order creation, wallet balance, withdrawal and other payment endpoints",
+        "generator": "Project scaffolding generation, template management endpoints",
+        "forum": "Posts, replies, notifications and other community endpoints",
+        "review": "Content moderation, report handling and other management endpoints"
+      }
     }
   },
   "search": {
@@ -398,6 +433,17 @@
     "next": "Next",
     "previous": "Previous",
     "free": "Free",
+    "unit": {
+      "wan": "w",
+      "days": " days"
+    },
+    "placeholder": {
+      "version": "e.g. 1.0.0"
+    },
+    "currency": {
+      "cny": "CNY",
+      "usd": "USD"
+    },
     "add": "Add"
   }
 }

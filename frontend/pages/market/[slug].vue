@@ -113,7 +113,7 @@
                 ¥{{ (resource.pricing.price / 100).toFixed(2) }}
               </span>
               <span v-if="resource.pricing.subscriptionPeriod" class="text-gray-500">
-                /{{ resource.pricing.subscriptionPeriod }}天
+                /{{ resource.pricing.subscriptionPeriod }}{{ $t('common.unit.days') }}
               </span>
             </div>
             <div v-else class="text-center mb-4">
@@ -226,7 +226,7 @@ const formatDate = (dateStr: string) => {
 }
 
 const formatNumber = (num: number) => {
-  if (num >= 10000) return (num / 10000).toFixed(1) + '万'
+  if (num >= 10000) return (num / 10000).toFixed(1) + t('common.unit.wan')
   if (num >= 1000) return (num / 1000).toFixed(1) + 'k'
   return num.toString()
 }

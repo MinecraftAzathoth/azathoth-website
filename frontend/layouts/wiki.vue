@@ -98,7 +98,7 @@
         <nav class="p-4 space-y-2">
           <div class="mb-4">
             <h3 class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-              API 文档
+              {{ $t('wiki.sidebar.title') }}
             </h3>
           </div>
           <NuxtLink
@@ -188,15 +188,15 @@ const navItems = computed(() => [
   { to: '/wiki', label: t('nav.docs') },
 ])
 
-const sidebarItems = [
-  { to: '/wiki/api', label: '概述' },
-  { to: '/wiki/api/auth', label: '认证模块' },
-  { to: '/wiki/api/market', label: '市场模块' },
-  { to: '/wiki/api/payment', label: '支付模块' },
-  { to: '/wiki/api/generator', label: '生成器模块' },
-  { to: '/wiki/api/forum', label: '论坛模块' },
-  { to: '/wiki/api/review', label: '审核模块' },
-]
+const sidebarItems = computed(() => [
+  { to: '/wiki/api', label: t('wiki.sidebar.overview') },
+  { to: '/wiki/api/auth', label: t('wiki.sidebar.auth') },
+  { to: '/wiki/api/market', label: t('wiki.sidebar.market') },
+  { to: '/wiki/api/payment', label: t('wiki.sidebar.payment') },
+  { to: '/wiki/api/generator', label: t('wiki.sidebar.generator') },
+  { to: '/wiki/api/forum', label: t('wiki.sidebar.forum') },
+  { to: '/wiki/api/review', label: t('wiki.sidebar.review') },
+])
 
 const toggleDarkMode = () => {
   colorMode.preference = isDark.value ? 'light' : 'dark'

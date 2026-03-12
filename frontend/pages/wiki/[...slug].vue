@@ -7,7 +7,7 @@
           <ol class="flex items-center space-x-2 text-gray-500 dark:text-gray-400">
             <li>
               <NuxtLink to="/wiki" class="hover:text-primary-600 dark:hover:text-primary-400">
-                文档
+                {{ $t('wiki.sidebar.title') }}
               </NuxtLink>
             </li>
             <li>/</li>
@@ -58,37 +58,39 @@
 </template>
 
 <script setup lang="ts">
+const { t } = useI18n()
+
 definePageMeta({
   layout: 'wiki'
 })
 
 const route = useRoute()
 
-const sidebarItems = [
-  { to: '/wiki/api', label: '概述' },
-  { to: '/wiki/api/auth', label: '认证模块' },
-  { to: '/wiki/api/market', label: '市场模块' },
-  { to: '/wiki/api/payment', label: '支付模块' },
-  { to: '/wiki/api/generator', label: '生成器模块' },
-  { to: '/wiki/api/forum', label: '论坛模块' },
-  { to: '/wiki/api/review', label: '审核模块' },
-]
+const sidebarItems = computed(() => [
+  { to: '/wiki/api', label: t('wiki.sidebar.overview') },
+  { to: '/wiki/api/auth', label: t('wiki.sidebar.auth') },
+  { to: '/wiki/api/market', label: t('wiki.sidebar.market') },
+  { to: '/wiki/api/payment', label: t('wiki.sidebar.payment') },
+  { to: '/wiki/api/generator', label: t('wiki.sidebar.generator') },
+  { to: '/wiki/api/forum', label: t('wiki.sidebar.forum') },
+  { to: '/wiki/api/review', label: t('wiki.sidebar.review') },
+])
 
 const currentIndex = computed(() => {
   const path = route.path.replace(/\/$/, '')
-  return sidebarItems.findIndex(item => item.to === path)
+  return sidebarItems.value.findIndex(item => item.to === path)
 })
 
 const prevDoc = computed(() => {
   if (currentIndex.value > 0) {
-    return sidebarItems[currentIndex.value - 1]
+    return sidebarItems.value[currentIndex.value - 1]
   }
   return null
 })
 
 const nextDoc = computed(() => {
-  if (currentIndex.value >= 0 && currentIndex.value < sidebarItems.length - 1) {
-    return sidebarItems[currentIndex.value + 1]
+  if (currentIndex.value >= 0 && currentIndex.value < sidebarItems.value.length - 1) {
+    return sidebarItems.value[currentIndex.value + 1]
   }
   return null
 })
@@ -99,9 +101,9 @@ const { data: doc } = await useAsyncData(`content-${route.path}`, () => {
 })
 
 useHead({
-  title: doc.value?.title ? `${doc.value.title} - Azathoth` : 'API 文档 - Azathoth',
+  title: doc.value?.title ? `${doc.value.title} - Azathoth` : t('wiki.index.title') + ' - Azathoth',
   meta: [
-    { name: 'description', content: doc.value?.description || 'Azathoth API 文档' }
+    { name: 'description', content: doc.value?.description || t('wiki.index.subtitle') }
   ]
 })
 </script>

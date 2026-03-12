@@ -48,8 +48,10 @@ defineProps<{
   resource: MarketResource
 }>()
 
+const { t } = useI18n()
+
 const formatDownloads = (num: number) => {
-  if (num >= 10000) return (num / 10000).toFixed(1) + '万'
+  if (num >= 10000) return (num / 10000).toFixed(1) + t('common.unit.wan')
   if (num >= 1000) return (num / 1000).toFixed(1) + 'k'
   return num.toString()
 }

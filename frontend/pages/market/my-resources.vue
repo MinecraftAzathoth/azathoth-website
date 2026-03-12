@@ -163,7 +163,7 @@
               v-model="versionForm.version"
               type="text"
               required
-              placeholder="例如: 1.0.0"
+              :placeholder="$t('common.placeholder.version')"
               class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
             />
           </div>
@@ -176,7 +176,7 @@
               v-model="versionForm.changelog"
               required
               rows="4"
-              placeholder="描述此版本的更新内容"
+              :placeholder="$t('market.myResources.changelogPlaceholder')"
               class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
             />
           </div>
@@ -189,7 +189,7 @@
               v-model="versionForm.minApiVersion"
               type="text"
               required
-              placeholder="例如: 1.0.0"
+              :placeholder="$t('common.placeholder.version')"
               class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
             />
           </div>

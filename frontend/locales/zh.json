@@ -119,6 +119,7 @@
       "deleteConfirmMessage": "确定要删除资源「{name}」吗？此操作无法撤销。",
       "confirmDelete": "确认删除",
       "fileRequired": "请选择要上传的文件",
+      "changelogPlaceholder": "描述此版本的更新内容",
       "publishFailed": "发布失败",
       "status": {
         "DRAFT": "草稿",
@@ -357,6 +358,8 @@
       "confirmPassword": "确认密码",
       "inviteCode": "邀请码（可选）",
       "submit": "注册",
+      "failed": "注册失败",
+      "passwordMismatch": "两次输入的密码不一致",
       "hasAccount": "已有账号？",
       "login": "立即登录"
     },
@@ -368,6 +371,38 @@
       "sent": "重置链接已发送到你的邮箱，请查收",
       "backToLogin": "返回登录",
       "error": "发送失败，请稍后重试"
+    }
+  },
+  "wiki": {
+    "sidebar": {
+      "title": "API 文档",
+      "overview": "概述",
+      "auth": "认证模块",
+      "market": "市场模块",
+      "payment": "支付模块",
+      "generator": "生成器模块",
+      "forum": "论坛模块",
+      "review": "审核模块"
+    },
+    "index": {
+      "title": "API 文档",
+      "subtitle": "欢迎来到 Azathoth 官网 API 文档。在这里你可以找到所有 API 接口的详细说明。",
+      "quickStart": "快速开始",
+      "baseUrlDesc": "所有 API 请求都应发送到基础 URL:",
+      "authentication": "认证",
+      "authDesc": "大多数 API 端点需要认证。在请求头中包含 Bearer Token:",
+      "responseFormat": "响应格式",
+      "responseDesc": "所有 API 响应均为 JSON 格式：",
+      "errorHandling": "错误处理",
+      "errorDesc": "当请求失败时，API 会返回错误信息：",
+      "modules": {
+        "auth": "用户注册、登录、令牌管理等认证相关接口",
+        "market": "资源搜索、发布、下载、评论等市场功能接口",
+        "payment": "订单创建、钱包余额、提现等支付功能接口",
+        "generator": "项目脚手架生成、模板管理等接口",
+        "forum": "帖子、回复、通知等社区功能接口",
+        "review": "内容审核、举报处理等管理功能接口"
+      }
     }
   },
   "search": {
@@ -398,6 +433,17 @@
     "next": "下一步",
     "previous": "上一步",
     "free": "免费",
+    "unit": {
+      "wan": "万",
+      "days": "天"
+    },
+    "placeholder": {
+      "version": "例如: 1.0.0"
+    },
+    "currency": {
+      "cny": "人民币",
+      "usd": "美元"
+    },
     "add": "添加"
   }
 }

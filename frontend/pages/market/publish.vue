@@ -101,7 +101,7 @@
               v-model="form.minApiVersion"
               type="text"
               required
-              placeholder="例如: 1.0.0"
+              :placeholder="$t('common.placeholder.version')"
               class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500"
             />
           </div>
@@ -137,8 +137,8 @@
               v-model="form.pricing.currency"
               class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
             >
-              <option value="CNY">CNY (人民币)</option>
-              <option value="USD">USD (美元)</option>
+              <option value="CNY">CNY ({{ $t('common.currency.cny') }})</option>
+              <option value="USD">USD ({{ $t('common.currency.usd') }})</option>
             </select>
           </div>
 

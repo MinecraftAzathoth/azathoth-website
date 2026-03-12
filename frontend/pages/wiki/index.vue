@@ -2,10 +2,10 @@
   <div class="p-6 lg:p-8 max-w-4xl">
     <div class="mb-8">
       <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">
-        API 文档
+        {{ $t('wiki.index.title') }}
       </h1>
       <p class="text-lg text-gray-600 dark:text-gray-400">
-        欢迎来到 Azathoth 官网 API 文档。在这里你可以找到所有 API 接口的详细说明。
+        {{ $t('wiki.index.subtitle') }}
       </p>
     </div>
 
@@ -28,28 +28,28 @@
 
     <!-- Getting Started -->
     <div class="prose dark:prose-invert max-w-none">
-      <h2>快速开始</h2>
-      <p>所有 API 请求都应发送到基础 URL:</p>
+      <h2>{{ $t('wiki.index.quickStart') }}</h2>
+      <p>{{ $t('wiki.index.baseUrlDesc') }}</p>
       <pre><code>https://api.azathoth.dev/v1</code></pre>
 
-      <h3>认证</h3>
-      <p>大多数 API 端点需要认证。在请求头中包含 Bearer Token:</p>
+      <h3>{{ $t('wiki.index.authentication') }}</h3>
+      <p>{{ $t('wiki.index.authDesc') }}</p>
       <pre><code>Authorization: Bearer &lt;access_token&gt;</code></pre>
 
-      <h3>响应格式</h3>
-      <p>所有 API 响应均为 JSON 格式：</p>
+      <h3>{{ $t('wiki.index.responseFormat') }}</h3>
+      <p>{{ $t('wiki.index.responseDesc') }}</p>
       <pre><code>{
   "success": true,
   "data": { ... }
 }</code></pre>
 
-      <h3>错误处理</h3>
-      <p>当请求失败时，API 会返回错误信息：</p>
+      <h3>{{ $t('wiki.index.errorHandling') }}</h3>
+      <p>{{ $t('wiki.index.errorDesc') }}</p>
       <pre><code>{
   "success": false,
   "error": {
     "code": "ERROR_CODE",
-    "message": "错误描述"
+    "message": "Error description"
   }
 }</code></pre>
     </div>
@@ -57,47 +57,49 @@
 </template>
 
 <script setup lang="ts">
+const { t } = useI18n()
+
 definePageMeta({
   layout: 'wiki'
 })
 
-const quickLinks = [
+const quickLinks = computed(() => [
   {
     to: '/wiki/api/auth',
-    title: '认证模块',
-    description: '用户注册、登录、令牌管理等认证相关接口'
+    title: t('wiki.sidebar.auth'),
+    description: t('wiki.index.modules.auth')
   },
   {
     to: '/wiki/api/market',
-    title: '市场模块',
-    description: '资源搜索、发布、下载、评论等市场功能接口'
+    title: t('wiki.sidebar.market'),
+    description: t('wiki.index.modules.market')
   },
   {
     to: '/wiki/api/payment',
-    title: '支付模块',
-    description: '订单创建、钱包余额、提现等支付功能接口'
+    title: t('wiki.sidebar.payment'),
+    description: t('wiki.index.modules.payment')
   },
   {
     to: '/wiki/api/generator',
-    title: '生成器模块',
-    description: '项目脚手架生成、模板管理等接口'
+    title: t('wiki.sidebar.generator'),
+    description: t('wiki.index.modules.generator')
   },
   {
     to: '/wiki/api/forum',
-    title: '论坛模块',
-    description: '帖子、回复、通知等社区功能接口'
+    title: t('wiki.sidebar.forum'),
+    description: t('wiki.index.modules.forum')
   },
   {
     to: '/wiki/api/review',
-    title: '审核模块',
-    description: '内容审核、举报处理等管理功能接口'
+    title: t('wiki.sidebar.review'),
+    description: t('wiki.index.modules.review')
   },
-]
+])
 
 useHead({
-  title: 'API 文档 - Azathoth',
+  title: t('wiki.index.title') + ' - Azathoth',
   meta: [
-    { name: 'description', content: 'Azathoth 官网 API 文档，包含认证、市场、支付、论坛等模块的接口说明' }
+    { name: 'description', content: t('wiki.index.subtitle') }
   ]
 })
 </script>

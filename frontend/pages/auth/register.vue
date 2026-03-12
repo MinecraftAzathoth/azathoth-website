@@ -121,7 +121,7 @@ const handleRegister = async () => {
   error.value = ''
 
   if (password.value !== confirmPassword.value) {
-    error.value = '两次输入的密码不一致'
+    error.value = t('auth.register.passwordMismatch')
     return
   }
 
@@ -137,7 +137,7 @@ const handleRegister = async () => {
   if (result.success) {
     router.push('/')
   } else {
-    error.value = result.error || '注册失败'
+    error.value = result.error || t('auth.register.failed')
   }
 
   loading.value = false
