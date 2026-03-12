@@ -43,11 +43,19 @@
     "latest": {
       "title": "Latest Releases",
       "viewAll": "View All"
+    },
+    "cta": {
+      "title": "Ready to Get Started?",
+      "description": "Create your first Azathoth plugin with the project generator"
+    },
+    "seo": {
+      "title": "Azathoth - Minecraft MMORPG Framework"
     }
   },
   "market": {
     "title": "Resource Market",
     "search": "Search resources...",
+    "searchButton": "Search",
     "filters": {
       "type": "Resource Type",
       "license": "License",
@@ -83,7 +91,71 @@
       "purchase": "Purchase",
       "reviews": "Reviews",
       "changelog": "Changelog",
-      "dependencies": "Dependencies"
+      "dependencies": "Dependencies",
+      "description": "Description",
+      "info": "Resource Info",
+      "minApi": "Min API",
+      "tags": "Tags",
+      "notFound": "Resource not found",
+      "noReviews": "No reviews yet",
+      "authorReply": "Author reply",
+      "downloadError": "Download failed",
+      "purchaseError": "Purchase failed"
+    },
+    "myResources": {
+      "title": "My Resources",
+      "publishNew": "Publish New Resource",
+      "loginRequired": "Please login to view your resources",
+      "goLogin": "Go to Login",
+      "empty": "You haven't published any resources yet",
+      "publishFirst": "Publish your first resource",
+      "publishVersion": "Publish Version",
+      "publishVersionTitle": "Publish New Version - {name}",
+      "versionNumber": "Version Number",
+      "uploadFile": "Upload File",
+      "fileHint": "Supports .jar or .zip files",
+      "publish": "Publish",
+      "deleteConfirmTitle": "Confirm Delete",
+      "deleteConfirmMessage": "Are you sure you want to delete \"{name}\"? This action cannot be undone.",
+      "confirmDelete": "Confirm Delete",
+      "fileRequired": "Please select a file to upload",
+      "publishFailed": "Publish failed",
+      "status": {
+        "DRAFT": "Draft",
+        "PENDING": "Pending Review",
+        "APPROVED": "Published",
+        "REJECTED": "Rejected",
+        "SUSPENDED": "Suspended"
+      }
+    },
+    "publish": {
+      "title": "Publish Resource",
+      "loginRequired": "Please login before publishing resources",
+      "goLogin": "Go to Login",
+      "basicInfo": "Basic Info",
+      "name": "Resource Name",
+      "namePlaceholder": "Enter resource name",
+      "description": "Resource Description",
+      "descriptionPlaceholder": "Describe your resource features in detail",
+      "selectType": "Select Type",
+      "selectLicense": "Select License",
+      "pricing": "Pricing",
+      "price": "Price",
+      "pricePlaceholder": "In cents",
+      "priceHint": "In cents, 100 = ¥1",
+      "currency": "Currency",
+      "subscriptionPeriod": "Subscription Period (days)",
+      "addTagPlaceholder": "Add tag",
+      "maxTags": "Maximum 10 tags",
+      "addDependencyPlaceholder": "Add dependency resource ID",
+      "create": "Create Resource",
+      "createFailed": "Creation failed",
+      "validation": {
+        "nameRequired": "Please enter resource name",
+        "descriptionRequired": "Please enter resource description",
+        "typeRequired": "Please select resource type",
+        "licenseRequired": "Please select license type"
+      }
     }
   },
   "generator": {
@@ -104,7 +176,9 @@
       "kotlinVersion": "Kotlin Version",
       "javaVersion": "Java Version",
       "includeExamples": "Include Examples",
-      "includeTests": "Include Tests"
+      "includeTests": "Include Tests",
+      "features": "Features",
+      "descriptionPlaceholder": "Project description..."
     },
     "features": {
       "SKILL_SYSTEM": "Skill System",
@@ -118,7 +192,26 @@
       "GRPC_CLIENT": "gRPC Client"
     },
     "generate": "Generate Project",
-    "download": "Download Project"
+    "download": "Download Project",
+    "generating": "Generating project...",
+    "success": "Project generated successfully!",
+    "error": "Generation failed",
+    "preview": "Configuration Preview",
+    "featureCount": "modules",
+    "templates": {
+      "basic": {
+        "name": "Game Plugin - Basic Template",
+        "description": "Basic game plugin template for beginners"
+      },
+      "full": {
+        "name": "Game Plugin - Full Template",
+        "description": "Complete template with all game systems"
+      },
+      "extension": {
+        "name": "Extension Service Plugin",
+        "description": "Template for developing extension services"
+      }
+    }
   },
   "forum": {
     "title": "Community Forum",
@@ -126,13 +219,122 @@
     "categories": "Categories",
     "latestPosts": "Latest Posts",
     "hotPosts": "Hot Posts",
+    "all": "All",
+    "noPosts": "No posts yet",
+    "time": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "daysAgo": "{days} days ago"
+    },
     "post": {
       "views": "Views",
       "likes": "Likes",
       "replies": "Replies",
       "reply": "Reply",
       "like": "Like",
-      "favorite": "Favorite"
+      "favorite": "Favorite",
+      "pinned": "Pinned",
+      "featured": "Featured"
+    }
+  },
+  "docs": {
+    "index": {
+      "title": "Developer Documentation",
+      "subtitle": "Welcome to the Azathoth MMORPG development framework. This documentation will help you get started and build high-quality Minecraft MMO servers.",
+      "quickStart": "Quick Start",
+      "quickStartDesc": "Create your first Azathoth project in minutes and learn the basic concepts and workflow.",
+      "architecture": "Architecture",
+      "architectureDesc": "Deep dive into Azathoth's modular architecture, dependency injection system, and plugin lifecycle.",
+      "gameSystems": "Game Systems",
+      "gameSystemsDesc": "Explore the implementation and extension of core game systems like skills, dungeons, quests, and items.",
+      "apiReference": "API Reference",
+      "apiReferenceDesc": "Complete API documentation with detailed descriptions of all public classes, interfaces, annotations, and methods.",
+      "coreFeatures": "Core Features",
+      "codeExample": "Code Example",
+      "nextSteps": "Next Steps",
+      "nextStepsDesc": "Ready to get started? Follow the quick start guide to create your first project.",
+      "getStarted": "Get Started",
+      "features": {
+        "modular": {
+          "title": "Modular Architecture",
+          "description": "Koin-based dependency injection with hot-swappable modules for easy extension and maintenance."
+        },
+        "network": {
+          "title": "High-Performance Networking",
+          "description": "Netty-based high-performance network layer with gRPC and WebSocket support."
+        },
+        "gameSystems": {
+          "title": "Rich Game Systems",
+          "description": "Built-in MMO core systems including skills, dungeons, quests, and items, ready to use."
+        },
+        "ai": {
+          "title": "Smart AI System",
+          "description": "Behavior tree-based AI system supporting complex NPC behavior definitions."
+        },
+        "storage": {
+          "title": "Data Persistence",
+          "description": "Supports PostgreSQL, MySQL, MongoDB with integrated Redis caching."
+        },
+        "toolchain": {
+          "title": "Development Toolchain",
+          "description": "Gradle plugin, CLI tools, and project generator to boost development efficiency."
+        }
+      }
+    },
+    "nav": {
+      "title": "Developer Docs",
+      "search": "Search docs...",
+      "navigation": "Documentation Navigation",
+      "toc": "On This Page",
+      "versionLatest": "Latest"
+    },
+    "content": {
+      "building": "Documentation content is under construction...",
+      "backToIndex": "Back to Documentation"
+    },
+    "sidebar": {
+      "gettingStarted": "Getting Started",
+      "coreConcepts": "Core Concepts",
+      "gameSystems": "Game Systems",
+      "network": "Networking",
+      "storage": "Data Storage",
+      "sdk": "SDK Tools",
+      "advanced": "Advanced",
+      "apiReference": "API Reference",
+      "items": {
+        "introduction": "Introduction",
+        "quickStart": "Quick Start",
+        "installation": "Installation Guide",
+        "projectStructure": "Project Structure",
+        "architecture": "Architecture",
+        "lifecycle": "Lifecycle",
+        "dependencyInjection": "Dependency Injection",
+        "configuration": "Configuration",
+        "events": "Event System",
+        "skill": "Skill System",
+        "dungeon": "Dungeon System",
+        "quest": "Quest System",
+        "item": "Item System",
+        "npc": "NPC System",
+        "ai": "AI Behavior Tree",
+        "protocol": "Protocol Design",
+        "grpc": "gRPC Service",
+        "websocket": "WebSocket",
+        "packet": "Packet Handling",
+        "database": "Database Integration",
+        "redis": "Redis Cache",
+        "serialization": "Serialization",
+        "gradlePlugin": "Gradle Plugin",
+        "cli": "CLI Tools",
+        "generator": "Project Generator",
+        "testing": "Testing Guide",
+        "performance": "Performance Optimization",
+        "debugging": "Debugging Tips",
+        "deployment": "Deployment Guide",
+        "apiOverview": "API Overview",
+        "annotations": "Annotations Reference",
+        "interfaces": "Interfaces Reference"
+      }
     }
   },
   "auth": {
@@ -143,6 +345,7 @@
       "remember": "Remember me",
       "forgot": "Forgot password?",
       "submit": "Login",
+      "failed": "Login failed",
       "noAccount": "Don't have an account?",
       "register": "Register now"
     },
@@ -156,6 +359,15 @@
       "submit": "Register",
       "hasAccount": "Already have an account?",
       "login": "Login now"
+    },
+    "forgotPassword": {
+      "title": "Forgot Password",
+      "description": "Enter your email address and we'll send you a password reset link",
+      "email": "Email Address",
+      "submit": "Send Reset Link",
+      "sent": "A reset link has been sent to your email",
+      "backToLogin": "Back to Login",
+      "error": "Failed to send, please try again later"
     }
   },
   "search": {
@@ -181,9 +393,11 @@
     "delete": "Delete",
     "edit": "Edit",
     "submit": "Submit",
+    "add": "Add",
     "back": "Back",
     "next": "Next",
     "previous": "Previous",
-    "free": "Free"
+    "free": "Free",
+    "add": "Add"
   }
 }

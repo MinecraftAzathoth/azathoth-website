@@ -38,9 +38,9 @@
     <template v-if="!hasNuxtContent">
       <component :is="currentPage" v-if="currentPage" />
       <div v-else class="text-center py-12">
-        <p class="text-gray-500 dark:text-gray-400">文档内容正在建设中...</p>
+        <p class="text-gray-500 dark:text-gray-400">{{ $t('docs.content.building') }}</p>
         <NuxtLink to="/docs" class="text-primary-600 hover:underline mt-4 inline-block">
-          返回文档首页
+          {{ $t('docs.content.backToIndex') }}
         </NuxtLink>
       </div>
     </template>

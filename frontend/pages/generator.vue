@@ -119,7 +119,7 @@
               <textarea
                 v-model="config.description"
                 rows="2"
-                placeholder="项目描述..."
+                :placeholder="$t('generator.fields.descriptionPlaceholder')"
                 class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
               ></textarea>
             </div>
@@ -208,7 +208,7 @@
 
           <div v-if="generating" class="text-center py-12">
             <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600 mx-auto mb-4"></div>
-            <p class="text-gray-600 dark:text-gray-400">正在生成项目...</p>
+            <p class="text-gray-600 dark:text-gray-400">{{ $t('generator.generating') }}</p>
           </div>
 
           <div v-else-if="downloadUrl" class="text-center py-12">
@@ -217,7 +217,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <p class="text-lg text-gray-900 dark:text-white mb-6">项目生成成功！</p>
+            <p class="text-lg text-gray-900 dark:text-white mb-6">{{ $t('generator.success') }}</p>
             <a
               :href="downloadUrl"
               class="inline-block px-8 py-3 bg-primary-600 text-white rounded-lg font-semibold hover:bg-primary-700 transition-colors"
@@ -228,16 +228,16 @@
 
           <div v-else>
             <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4 mb-6">
-              <h3 class="font-semibold text-gray-900 dark:text-white mb-2">配置预览</h3>
+              <h3 class="font-semibold text-gray-900 dark:text-white mb-2">{{ $t('generator.preview') }}</h3>
               <dl class="grid grid-cols-2 gap-2 text-sm">
-                <dt class="text-gray-500">项目名称</dt>
+                <dt class="text-gray-500">{{ $t('generator.fields.projectName') }}</dt>
                 <dd class="text-gray-900 dark:text-white">{{ config.projectName }}</dd>
-                <dt class="text-gray-500">Group ID</dt>
+                <dt class="text-gray-500">{{ $t('generator.fields.groupId') }}</dt>
                 <dd class="text-gray-900 dark:text-white">{{ config.groupId }}</dd>
-                <dt class="text-gray-500">版本</dt>
+                <dt class="text-gray-500">{{ $t('generator.fields.version') }}</dt>
                 <dd class="text-gray-900 dark:text-white">{{ config.version }}</dd>
-                <dt class="text-gray-500">功能模块</dt>
-                <dd class="text-gray-900 dark:text-white">{{ config.features.length }} 个</dd>
+                <dt class="text-gray-500">{{ $t('generator.fields.features') }}</dt>
+                <dd class="text-gray-900 dark:text-white">{{ config.features.length }} {{ $t('generator.featureCount') }}</dd>
               </dl>
             </div>
             <button
@@ -292,36 +292,36 @@ const selectedTemplate = ref<TemplateInfo | null>(null)
 const generating = ref(false)
 const downloadUrl = ref<string | null>(null)
 
-// Mock data - in real app, fetch from API
-const templates: TemplateInfo[] = [
+// Templates - in real app, fetch from API
+const templates = computed<TemplateInfo[]>(() => [
   {
     templateId: 'game_plugin_basic',
-    name: '游戏插件 - 基础模板',
-    description: '适合入门开发者的基础游戏插件模板',
+    name: t('generator.templates.basic.name'),
+    description: t('generator.templates.basic.description'),
     projectType: ProjectType.GAME_PLUGIN,
     defaultFeatures: [FeatureModule.COMMAND_SYSTEM],
     preview: ''
   },
   {
     templateId: 'game_plugin_full',
-    name: '游戏插件 - 完整模板',
-    description: '包含所有游戏系统的完整模板',
+    name: t('generator.templates.full.name'),
+    description: t('generator.templates.full.description'),
     projectType: ProjectType.GAME_PLUGIN,
     defaultFeatures: [FeatureModule.SKILL_SYSTEM, FeatureModule.ITEM_SYSTEM, FeatureModule.QUEST_SYSTEM],
     preview: ''
   },
   {
     templateId: 'extension_plugin',
-    name: '扩展服务插件',
-    description: '用于开发扩展服务的模板',
+    name: t('generator.templates.extension.name'),
+    description: t('generator.templates.extension.description'),
     projectType: ProjectType.EXTENSION_PLUGIN,
     defaultFeatures: [FeatureModule.DATABASE, FeatureModule.GRPC_CLIENT],
     preview: ''
   },
-]
+])
 
-const kotlinVersions = ['2.0.0', '1.9.24', '1.9.23']
-const javaVersions = [21, 17, 11]
+const kotlinVersions = ['2.3.0', '2.1.20', '2.0.0']
+const javaVersions = [25, 21, 17]
 const allFeatures = Object.values(FeatureModule)
 
 const config = reactive<ProjectConfig>({
@@ -332,8 +332,8 @@ const config = reactive<ProjectConfig>({
   author: '',
   projectType: ProjectType.GAME_PLUGIN,
   features: [],
-  kotlinVersion: '2.0.0',
-  javaVersion: 21,
+  kotlinVersion: '2.3.0',
+  javaVersion: 25,
   includeExamples: true,
   includeTests: true,
 })
@@ -359,11 +359,26 @@ const nextStep = () => {
 const generateProject = async () => {
   generating.value = true
   try {
-    // Mock API call
-    await new Promise(resolve => setTimeout(resolve, 2000))
-    downloadUrl.value = '/api/generator/download/mock-token'
+    const { apiBase } = useRuntimeConfig().public
+    const result = await $fetch<{
+      success: boolean
+      downloadUrl?: string
+      error?: { code: string; message: string }
+    }>(`${apiBase}/generator/generate`, {
+      method: 'POST',
+      body: {
+        templateId: selectedTemplate.value?.templateId,
+        ...config,
+      },
+    })
+
+    if (result.success && result.downloadUrl) {
+      downloadUrl.value = result.downloadUrl
+    } else {
+      alert(result.error?.message || t('generator.error'))
+    }
   } catch (error) {
-    alert('生成失败')
+    alert(t('generator.error'))
   } finally {
     generating.value = false
   }

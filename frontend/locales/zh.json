@@ -43,11 +43,19 @@
     "latest": {
       "title": "最新发布",
       "viewAll": "查看全部"
+    },
+    "cta": {
+      "title": "准备好开始了吗？",
+      "description": "立即使用项目生成器创建你的第一个 Azathoth 插件"
+    },
+    "seo": {
+      "title": "Azathoth - Minecraft MMORPG 框架"
     }
   },
   "market": {
     "title": "资源市场",
     "search": "搜索资源...",
+    "searchButton": "搜索",
     "filters": {
       "type": "资源类型",
       "license": "授权方式",
@@ -83,7 +91,71 @@
       "purchase": "购买",
       "reviews": "评价",
       "changelog": "更新日志",
-      "dependencies": "依赖"
+      "dependencies": "依赖",
+      "description": "介绍",
+      "info": "资源信息",
+      "minApi": "最低 API",
+      "tags": "标签",
+      "notFound": "资源不存在",
+      "noReviews": "暂无评价",
+      "authorReply": "作者回复",
+      "downloadError": "下载失败",
+      "purchaseError": "购买失败"
+    },
+    "myResources": {
+      "title": "我的资源",
+      "publishNew": "发布新资源",
+      "loginRequired": "请先登录后查看您的资源",
+      "goLogin": "前往登录",
+      "empty": "您还没有发布任何资源",
+      "publishFirst": "发布第一个资源",
+      "publishVersion": "发布版本",
+      "publishVersionTitle": "发布新版本 - {name}",
+      "versionNumber": "版本号",
+      "uploadFile": "上传文件",
+      "fileHint": "支持 .jar 或 .zip 文件",
+      "publish": "发布",
+      "deleteConfirmTitle": "确认删除",
+      "deleteConfirmMessage": "确定要删除资源「{name}」吗？此操作无法撤销。",
+      "confirmDelete": "确认删除",
+      "fileRequired": "请选择要上传的文件",
+      "publishFailed": "发布失败",
+      "status": {
+        "DRAFT": "草稿",
+        "PENDING": "审核中",
+        "APPROVED": "已发布",
+        "REJECTED": "已拒绝",
+        "SUSPENDED": "已下架"
+      }
+    },
+    "publish": {
+      "title": "发布资源",
+      "loginRequired": "请先登录后再发布资源",
+      "goLogin": "前往登录",
+      "basicInfo": "基本信息",
+      "name": "资源名称",
+      "namePlaceholder": "输入资源名称",
+      "description": "资源描述",
+      "descriptionPlaceholder": "详细描述您的资源功能、特性等",
+      "selectType": "选择类型",
+      "selectLicense": "选择授权",
+      "pricing": "定价信息",
+      "price": "价格",
+      "pricePlaceholder": "以分为单位",
+      "priceHint": "以分为单位，100 = 1元",
+      "currency": "货币",
+      "subscriptionPeriod": "订阅周期 (天)",
+      "addTagPlaceholder": "添加标签",
+      "maxTags": "最多添加 10 个标签",
+      "addDependencyPlaceholder": "添加依赖资源 ID",
+      "create": "创建资源",
+      "createFailed": "创建失败",
+      "validation": {
+        "nameRequired": "请输入资源名称",
+        "descriptionRequired": "请输入资源描述",
+        "typeRequired": "请选择资源类型",
+        "licenseRequired": "请选择授权类型"
+      }
     }
   },
   "generator": {
@@ -104,7 +176,9 @@
       "kotlinVersion": "Kotlin 版本",
       "javaVersion": "Java 版本",
       "includeExamples": "包含示例代码",
-      "includeTests": "包含测试"
+      "includeTests": "包含测试",
+      "features": "功能模块",
+      "descriptionPlaceholder": "项目描述..."
     },
     "features": {
       "SKILL_SYSTEM": "技能系统",
@@ -118,7 +192,26 @@
       "GRPC_CLIENT": "gRPC 客户端"
     },
     "generate": "生成项目",
-    "download": "下载项目"
+    "download": "下载项目",
+    "generating": "正在生成项目...",
+    "success": "项目生成成功！",
+    "error": "生成失败",
+    "preview": "配置预览",
+    "featureCount": "个",
+    "templates": {
+      "basic": {
+        "name": "游戏插件 - 基础模板",
+        "description": "适合入门开发者的基础游戏插件模板"
+      },
+      "full": {
+        "name": "游戏插件 - 完整模板",
+        "description": "包含所有游戏系统的完整模板"
+      },
+      "extension": {
+        "name": "扩展服务插件",
+        "description": "用于开发扩展服务的模板"
+      }
+    }
   },
   "forum": {
     "title": "社区论坛",
@@ -126,13 +219,122 @@
     "categories": "板块分类",
     "latestPosts": "最新帖子",
     "hotPosts": "热门帖子",
+    "all": "全部",
+    "noPosts": "暂无帖子",
+    "time": {
+      "today": "今天",
+      "yesterday": "昨天",
+      "daysAgo": "{days}天前"
+    },
     "post": {
       "views": "浏览",
       "likes": "点赞",
       "replies": "回复",
       "reply": "回复",
       "like": "点赞",
-      "favorite": "收藏"
+      "favorite": "收藏",
+      "pinned": "置顶",
+      "featured": "精华"
+    }
+  },
+  "docs": {
+    "index": {
+      "title": "开发者文档",
+      "subtitle": "欢迎使用 Azathoth MMORPG 开发框架。本文档将帮助您快速上手并构建高质量的 Minecraft MMO 服务器。",
+      "quickStart": "快速开始",
+      "quickStartDesc": "在几分钟内创建您的第一个 Azathoth 项目，了解基本概念和工作流程。",
+      "architecture": "架构设计",
+      "architectureDesc": "深入了解 Azathoth 的模块化架构、依赖注入系统和插件生命周期。",
+      "gameSystems": "游戏系统",
+      "gameSystemsDesc": "探索技能、副本、任务、物品等核心游戏系统的实现和扩展方式。",
+      "apiReference": "API 参考",
+      "apiReferenceDesc": "完整的 API 文档，包含所有公开类、接口、注解和方法的详细说明。",
+      "coreFeatures": "核心特性",
+      "codeExample": "示例代码",
+      "nextSteps": "下一步",
+      "nextStepsDesc": "准备好开始了吗？按照快速开始指南创建您的第一个项目。",
+      "getStarted": "开始使用",
+      "features": {
+        "modular": {
+          "title": "模块化架构",
+          "description": "基于 Koin 的依赖注入，支持热插拔模块，便于扩展和维护。"
+        },
+        "network": {
+          "title": "高性能网络",
+          "description": "基于 Netty 的高性能网络层，支持 gRPC 和 WebSocket 通信。"
+        },
+        "gameSystems": {
+          "title": "丰富的游戏系统",
+          "description": "内置技能、副本、任务、物品等 MMO 核心系统，开箱即用。"
+        },
+        "ai": {
+          "title": "智能 AI 系统",
+          "description": "基于行为树的 AI 系统，支持复杂的 NPC 行为定义。"
+        },
+        "storage": {
+          "title": "数据持久化",
+          "description": "支持 PostgreSQL、MySQL、MongoDB，集成 Redis 缓存。"
+        },
+        "toolchain": {
+          "title": "开发工具链",
+          "description": "Gradle 插件、CLI 工具、项目生成器，提升开发效率。"
+        }
+      }
+    },
+    "nav": {
+      "title": "开发者文档",
+      "search": "搜索文档...",
+      "navigation": "文档导航",
+      "toc": "本页目录",
+      "versionLatest": "最新"
+    },
+    "content": {
+      "building": "文档内容正在建设中...",
+      "backToIndex": "返回文档首页"
+    },
+    "sidebar": {
+      "gettingStarted": "入门",
+      "coreConcepts": "核心概念",
+      "gameSystems": "游戏系统",
+      "network": "网络通信",
+      "storage": "数据存储",
+      "sdk": "SDK 工具",
+      "advanced": "进阶",
+      "apiReference": "API 参考",
+      "items": {
+        "introduction": "简介",
+        "quickStart": "快速开始",
+        "installation": "安装指南",
+        "projectStructure": "项目结构",
+        "architecture": "架构设计",
+        "lifecycle": "生命周期",
+        "dependencyInjection": "依赖注入",
+        "configuration": "配置系统",
+        "events": "事件系统",
+        "skill": "技能系统",
+        "dungeon": "副本系统",
+        "quest": "任务系统",
+        "item": "物品系统",
+        "npc": "NPC 系统",
+        "ai": "AI 行为树",
+        "protocol": "协议设计",
+        "grpc": "gRPC 服务",
+        "websocket": "WebSocket",
+        "packet": "数据包处理",
+        "database": "数据库集成",
+        "redis": "Redis 缓存",
+        "serialization": "序列化",
+        "gradlePlugin": "Gradle 插件",
+        "cli": "命令行工具",
+        "generator": "项目生成器",
+        "testing": "测试指南",
+        "performance": "性能优化",
+        "debugging": "调试技巧",
+        "deployment": "部署指南",
+        "apiOverview": "API 概览",
+        "annotations": "注解参考",
+        "interfaces": "接口参考"
+      }
     }
   },
   "auth": {
@@ -143,6 +345,7 @@
       "remember": "记住我",
       "forgot": "忘记密码？",
       "submit": "登录",
+      "failed": "登录失败",
       "noAccount": "还没有账号？",
       "register": "立即注册"
     },
@@ -156,6 +359,15 @@
       "submit": "注册",
       "hasAccount": "已有账号？",
       "login": "立即登录"
+    },
+    "forgotPassword": {
+      "title": "忘记密码",
+      "description": "输入你的邮箱地址，我们将发送密码重置链接",
+      "email": "邮箱地址",
+      "submit": "发送重置链接",
+      "sent": "重置链接已发送到你的邮箱，请查收",
+      "backToLogin": "返回登录",
+      "error": "发送失败，请稍后重试"
     }
   },
   "search": {
@@ -181,9 +393,11 @@
     "delete": "删除",
     "edit": "编辑",
     "submit": "提交",
+    "add": "添加",
     "back": "返回",
     "next": "下一步",
     "previous": "上一步",
-    "free": "免费"
+    "free": "免费",
+    "add": "添加"
   }
 }

@@ -174,7 +174,7 @@ class DamageEffect(
 
         // 属性缩放
         scaling?.let {
-            damage += caster.getAttribute(it.stat)?.value ?: 0.0 * it.ratio
+            damage += (caster.getAttribute(it.stat)?.value ?: 0.0) * it.ratio
         }
 
         // 应用伤害

@@ -61,7 +61,7 @@ export function useApi() {
         success: false,
         error: {
           code: 'REQUEST_FAILED',
-          message: error.message || '请求失败',
+          message: error.message || 'Request failed',
         },
       }
     }
@@ -136,7 +136,7 @@ export function useApi() {
         success: false,
         error: {
           code: 'UPLOAD_FAILED',
-          message: error.message || '上传失败',
+          message: error.message || 'Upload failed',
         },
       }
     }
@@ -210,7 +210,7 @@ export function useMarketApi() {
   }
 
   async function getUserResources(userId: string) {
-    return api.get(`/market/users/${userId}/resources`)
+    return api.get(`/users/${userId}/resources`)
   }
 
   async function createResource(data: {

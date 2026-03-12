@@ -48,7 +48,7 @@
             </button>
 
             <!-- Language Switcher -->
-            <div class="relative">
+            <div class="relative" data-menu>
               <button
                 @click="showLangMenu = !showLangMenu"
                 class="p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
@@ -73,7 +73,7 @@
             </div>
 
             <!-- User Menu / Login -->
-            <div v-if="user" class="relative">
+            <div v-if="user" class="relative" data-menu>
               <button
                 @click="showUserMenu = !showUserMenu"
                 class="flex items-center space-x-2"
@@ -190,7 +190,7 @@
             <h4 class="text-white font-semibold mb-4">{{ $t('footer.community') }}</h4>
             <ul class="space-y-2 text-sm">
               <li><NuxtLink to="/forum" class="hover:text-white">{{ $t('nav.forum') }}</NuxtLink></li>
-              <li><a href="https://github.com/azathoth" target="_blank" class="hover:text-white">GitHub</a></li>
+              <li><a href="https://github.com/MinecraftAzathoth/azathoth" target="_blank" class="hover:text-white">GitHub</a></li>
               <li><a href="https://discord.gg/azathoth" target="_blank" class="hover:text-white">Discord</a></li>
             </ul>
           </div>

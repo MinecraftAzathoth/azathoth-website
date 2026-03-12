@@ -106,7 +106,7 @@ const handleLogin = async () => {
     const redirect = route.query.redirect as string || '/'
     router.push(redirect)
   } else {
-    error.value = result.error || '登录失败'
+    error.value = result.error || t('auth.login.failed')
   }
 
   loading.value = false

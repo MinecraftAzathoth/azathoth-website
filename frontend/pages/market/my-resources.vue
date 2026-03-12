@@ -2,13 +2,13 @@
   <div class="container mx-auto px-4 py-8">
     <div class="flex items-center justify-between mb-8">
       <h1 class="text-3xl font-bold text-gray-900 dark:text-white">
-        我的资源
+        {{ $t('market.myResources.title') }}
       </h1>
       <NuxtLink
         to="/market/publish"
         class="px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700"
       >
-        发布新资源
+        {{ $t('market.myResources.publishNew') }}
       </NuxtLink>
     </div>
 
@@ -17,12 +17,12 @@
       v-if="!authStore.isAuthenticated"
       class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-6 text-center"
     >
-      <p class="text-yellow-800 dark:text-yellow-200 mb-4">请先登录后查看您的资源</p>
+      <p class="text-yellow-800 dark:text-yellow-200 mb-4">{{ $t('market.myResources.loginRequired') }}</p>
       <NuxtLink
         to="/auth/login"
         class="inline-block px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700"
       >
-        前往登录
+        {{ $t('market.myResources.goLogin') }}
       </NuxtLink>
     </div>
 
@@ -30,7 +30,7 @@
       <!-- Loading State -->
       <div v-if="marketStore.loading" class="text-center py-20">
         <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600 mx-auto"></div>
-        <p class="mt-4 text-gray-500 dark:text-gray-400">加载中...</p>
+        <p class="mt-4 text-gray-500 dark:text-gray-400">{{ $t('common.loading') }}</p>
       </div>
 
       <!-- Empty State -->
@@ -50,12 +50,12 @@
             />
           </svg>
         </div>
-        <p class="text-gray-500 dark:text-gray-400 mb-4">您还没有发布任何资源</p>
+        <p class="text-gray-500 dark:text-gray-400 mb-4">{{ $t('market.myResources.empty') }}</p>
         <NuxtLink
           to="/market/publish"
           class="inline-block px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700"
         >
-          发布第一个资源
+          {{ $t('market.myResources.publishFirst') }}
         </NuxtLink>
       </div>
 
@@ -112,8 +112,8 @@
               <div class="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
                 <span>{{ typeLabels[resource.type] }}</span>
                 <span>v{{ resource.latestVersion }}</span>
-                <span>{{ resource.downloads }} 下载</span>
-                <span v-if="resource.rating > 0">{{ resource.rating.toFixed(1) }} 评分</span>
+                <span>{{ resource.downloads }} {{ $t('market.resource.downloads') }}</span>
+                <span v-if="resource.rating > 0">{{ resource.rating.toFixed(1) }} {{ $t('market.resource.rating') }}</span>
               </div>
             </div>
 
@@ -123,19 +123,19 @@
                 @click="openVersionDialog(resource)"
                 class="px-3 py-1.5 text-sm bg-green-600 text-white rounded hover:bg-green-700"
               >
-                发布版本
+                {{ $t('market.myResources.publishVersion') }}
               </button>
               <NuxtLink
                 :to="`/market/edit/${resource.resourceId}`"
                 class="px-3 py-1.5 text-sm bg-gray-200 dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded hover:bg-gray-300 dark:hover:bg-gray-500"
               >
-                编辑
+                {{ $t('common.edit') }}
               </NuxtLink>
               <button
                 @click="confirmDelete(resource)"
                 class="px-3 py-1.5 text-sm bg-red-600 text-white rounded hover:bg-red-700"
               >
-                删除
+                {{ $t('common.delete') }}
               </button>
             </div>
           </div>
@@ -151,13 +151,13 @@
     >
       <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-6 w-full max-w-md mx-4">
         <h3 class="text-xl font-semibold mb-4 text-gray-900 dark:text-white">
-          发布新版本 - {{ selectedResource?.name }}
+          {{ $t('market.myResources.publishVersionTitle', { name: selectedResource?.name }) }}
         </h3>
 
         <form @submit.prevent="handlePublishVersion" class="space-y-4">
           <div>
             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-              版本号 <span class="text-red-500">*</span>
+              {{ $t('market.myResources.versionNumber') }} <span class="text-red-500">*</span>
             </label>
             <input
               v-model="versionForm.version"
@@ -170,7 +170,7 @@
 
           <div>
             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-              更新日志 <span class="text-red-500">*</span>
+              {{ $t('market.resource.changelog') }} <span class="text-red-500">*</span>
             </label>
             <textarea
               v-model="versionForm.changelog"
@@ -183,7 +183,7 @@
 
           <div>
             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-              最低 API 版本 <span class="text-red-500">*</span>
+              {{ $t('market.resource.minApi') }} <span class="text-red-500">*</span>
             </label>
             <input
               v-model="versionForm.minApiVersion"
@@ -196,7 +196,7 @@
 
           <div>
             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-              上传文件 <span class="text-red-500">*</span>
+              {{ $t('market.myResources.uploadFile') }} <span class="text-red-500">*</span>
             </label>
             <input
               ref="fileInput"
@@ -206,7 +206,7 @@
               @change="handleFileSelect"
               class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
             />
-            <p class="text-sm text-gray-500 mt-1">支持 .jar 或 .zip 文件</p>
+            <p class="text-sm text-gray-500 mt-1">{{ $t('market.myResources.fileHint') }}</p>
           </div>
 
           <div v-if="versionError" class="text-red-600 text-sm">{{ versionError }}</div>
@@ -217,14 +217,14 @@
               @click="showVersionDialog = false"
               class="px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700"
             >
-              取消
+              {{ $t('common.cancel') }}
             </button>
             <button
               type="submit"
               :disabled="marketStore.submitting"
               class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 disabled:opacity-50"
             >
-              {{ marketStore.submitting ? '发布中...' : '发布' }}
+              {{ marketStore.submitting ? $t('common.loading') : $t('market.myResources.publish') }}
             </button>
           </div>
         </form>
@@ -239,24 +239,24 @@
     >
       <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-6 w-full max-w-md mx-4">
         <h3 class="text-xl font-semibold mb-4 text-gray-900 dark:text-white">
-          确认删除
+          {{ $t('market.myResources.deleteConfirmTitle') }}
         </h3>
         <p class="text-gray-600 dark:text-gray-400 mb-6">
-          确定要删除资源「{{ selectedResource?.name }}」吗？此操作无法撤销。
+          {{ $t('market.myResources.deleteConfirmMessage', { name: selectedResource?.name }) }}
         </p>
         <div class="flex justify-end gap-3">
           <button
             @click="showDeleteDialog = false"
             class="px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700"
           >
-            取消
+            {{ $t('common.cancel') }}
           </button>
           <button
             @click="handleDelete"
             :disabled="marketStore.submitting"
             class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-50"
           >
-            {{ marketStore.submitting ? '删除中...' : '确认删除' }}
+            {{ marketStore.submitting ? $t('common.loading') : $t('market.myResources.confirmDelete') }}
           </button>
         </div>
       </div>
@@ -267,6 +267,7 @@
 <script setup lang="ts">
 import type { MarketResource } from '~/types'
 
+const { t } = useI18n()
 const authStore = useAuthStore()
 const marketStore = useMarketStore()
 
@@ -283,22 +284,22 @@ const versionForm = reactive({
 const versionError = ref('')
 const fileInput = ref<HTMLInputElement | null>(null)
 
-const typeLabels: Record<string, string> = {
-  PLUGIN: '插件',
-  MODULE: '模块',
-  SERVICE: '服务',
-  TEMPLATE: '模板',
-  THEME: '主题',
-  TOOL: '工具',
-}
+const typeLabels = computed<Record<string, string>>(() => ({
+  PLUGIN: t('market.types.PLUGIN'),
+  MODULE: t('market.types.MODULE'),
+  SERVICE: t('market.types.SERVICE'),
+  TEMPLATE: t('market.types.TEMPLATE'),
+  THEME: t('market.types.THEME'),
+  TOOL: t('market.types.TOOL'),
+}))
 
-const statusLabels: Record<string, string> = {
-  DRAFT: '草稿',
-  PENDING: '审核中',
-  APPROVED: '已发布',
-  REJECTED: '已拒绝',
-  SUSPENDED: '已下架',
-}
+const statusLabels = computed<Record<string, string>>(() => ({
+  DRAFT: t('market.myResources.status.DRAFT'),
+  PENDING: t('market.myResources.status.PENDING'),
+  APPROVED: t('market.myResources.status.APPROVED'),
+  REJECTED: t('market.myResources.status.REJECTED'),
+  SUSPENDED: t('market.myResources.status.SUSPENDED'),
+}))
 
 const statusClasses: Record<string, string> = {
   DRAFT: 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200',
@@ -342,7 +343,7 @@ const handleFileSelect = (event: Event) => {
 
 const handlePublishVersion = async () => {
   if (!selectedResource.value || !versionForm.file) {
-    versionError.value = '请选择要上传的文件'
+    versionError.value = t('market.myResources.fileRequired')
     return
   }
 
@@ -359,7 +360,7 @@ const handlePublishVersion = async () => {
     showVersionDialog.value = false
     await marketStore.fetchMyResources()
   } else {
-    versionError.value = result.error || '发布失败'
+    versionError.value = result.error || t('market.myResources.publishFailed')
   }
 }
 
@@ -379,6 +380,6 @@ const handleDelete = async () => {
 }
 
 useHead({
-  title: '我的资源 - Azathoth',
+  title: () => t('market.myResources.title') + ' - Azathoth',
 })
 </script>

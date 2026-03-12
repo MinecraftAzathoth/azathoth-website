@@ -54,7 +54,7 @@
           @click="applyFilters"
           class="px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors"
         >
-          搜索
+          {{ $t('market.searchButton') }}
         </button>
       </div>
     </div>

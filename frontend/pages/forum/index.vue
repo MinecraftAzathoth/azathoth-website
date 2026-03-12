@@ -17,7 +17,7 @@
                   : 'text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700'
               ]"
             >
-              全部
+              {{ $t('forum.all') }}
             </NuxtLink>
             <NuxtLink
               v-for="category in categories"
@@ -85,10 +85,10 @@
               <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-2 mb-1">
                   <span v-if="post.isPinned" class="px-2 py-0.5 bg-red-100 dark:bg-red-900/20 text-red-600 text-xs rounded">
-                    置顶
+                    {{ $t('forum.post.pinned') }}
                   </span>
                   <span v-if="post.isFeatured" class="px-2 py-0.5 bg-yellow-100 dark:bg-yellow-900/20 text-yellow-600 text-xs rounded">
-                    精华
+                    {{ $t('forum.post.featured') }}
                   </span>
                   <h2 class="font-semibold text-gray-900 dark:text-white truncate">
                     {{ post.title }}
@@ -118,7 +118,7 @@
 
         <!-- Empty State -->
         <div v-if="!posts.length" class="text-center py-20">
-          <p class="text-gray-500 dark:text-gray-400">暂无帖子</p>
+          <p class="text-gray-500 dark:text-gray-400">{{ $t('forum.noPosts') }}</p>
         </div>
 
         <!-- Pagination -->
@@ -158,60 +158,67 @@ const authStore = useAuthStore()
 const currentSort = ref('LATEST')
 const currentPage = ref(1)
 const totalPages = ref(1)
+const loading = ref(true)
 
 const sortOptions = [
   { value: 'LATEST', label: t('forum.latestPosts') },
   { value: 'HOT', label: t('forum.hotPosts') },
 ]
 
-// Mock data
-const categories = ref<ForumCategory[]>([
-  { categoryId: '1', name: '公告', description: '', icon: '', order: 1, postCount: 10, lastPostAt: null },
-  { categoryId: '2', name: '技术讨论', description: '', icon: '', order: 2, postCount: 50, lastPostAt: null },
-  { categoryId: '3', name: '资源分享', description: '', icon: '', order: 3, postCount: 30, lastPostAt: null },
-  { categoryId: '4', name: '反馈建议', description: '', icon: '', order: 4, postCount: 20, lastPostAt: null },
-])
+const categories = ref<ForumCategory[]>([])
+const posts = ref<ForumPost[]>([])
 
-const posts = ref<ForumPost[]>([
-  {
-    postId: '1',
-    title: 'Azathoth 2.0 正式发布！',
-    content: '',
-    authorId: 'admin',
-    authorName: 'Admin',
-    authorAvatar: null,
-    categoryId: '1',
-    tags: ['公告'],
-    isPinned: true,
-    isFeatured: true,
-    isLocked: false,
-    viewCount: 10000,
-    likeCount: 500,
-    replyCount: 100,
-    createdAt: '2024-01-01T00:00:00Z',
-    updatedAt: '2024-01-01T00:00:00Z',
-    lastReplyAt: '2024-01-02T00:00:00Z',
-  },
-  {
-    postId: '2',
-    title: '如何开发自定义技能系统',
-    content: '',
-    authorId: 'dev1',
-    authorName: 'Developer',
-    authorAvatar: null,
-    categoryId: '2',
-    tags: ['教程', '技能'],
-    isPinned: false,
-    isFeatured: true,
-    isLocked: false,
-    viewCount: 500,
-    likeCount: 50,
-    replyCount: 20,
-    createdAt: '2024-01-02T00:00:00Z',
-    updatedAt: '2024-01-02T00:00:00Z',
-    lastReplyAt: '2024-01-03T00:00:00Z',
-  },
-])
+const fetchCategories = async () => {
+  try {
+    const { apiBase } = useRuntimeConfig().public
+    const result = await $fetch<{
+      success: boolean
+      categories: ForumCategory[]
+    }>(`${apiBase}/forum/categories`)
+
+    if (result.success) {
+      categories.value = result.categories
+    }
+  } catch (error) {
+    console.error('Failed to fetch categories:', error)
+  }
+}
+
+const fetchPosts = async () => {
+  loading.value = true
+  try {
+    const { apiBase } = useRuntimeConfig().public
+    const params = new URLSearchParams()
+    params.set('page', currentPage.value.toString())
+    params.set('sort', currentSort.value)
+    if (route.query.category) {
+      params.set('category', route.query.category as string)
+    }
+
+    const result = await $fetch<{
+      success: boolean
+      posts: ForumPost[]
+      pagination: { totalPages: number }
+    }>(`${apiBase}/forum/posts?${params}`)
+
+    if (result.success) {
+      posts.value = result.posts
+      totalPages.value = result.pagination.totalPages
+    }
+  } catch (error) {
+    console.error('Failed to fetch posts:', error)
+  } finally {
+    loading.value = false
+  }
+}
+
+watch([currentSort, currentPage, () => route.query.category], () => {
+  fetchPosts()
+})
+
+onMounted(async () => {
+  await Promise.all([fetchCategories(), fetchPosts()])
+})
 
 const formatDate = (dateStr: string) => {
   const date = new Date(dateStr)
@@ -219,9 +226,9 @@ const formatDate = (dateStr: string) => {
   const diff = now.getTime() - date.getTime()
   const days = Math.floor(diff / (1000 * 60 * 60 * 24))
 
-  if (days === 0) return '今天'
-  if (days === 1) return '昨天'
-  if (days < 7) return `${days}天前`
+  if (days === 0) return t('forum.time.today')
+  if (days === 1) return t('forum.time.yesterday')
+  if (days < 7) return t('forum.time.daysAgo', { days })
   return date.toLocaleDateString()
 }
 

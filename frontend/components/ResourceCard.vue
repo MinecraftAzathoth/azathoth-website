@@ -10,7 +10,7 @@
         class="w-full h-full object-cover"
       />
       <div v-if="resource.pricing" class="absolute top-2 right-2 px-2 py-1 bg-primary-600 text-white text-sm rounded">
-        ¥{{ (resource.pricing.price / 100).toFixed(0) }}
+        ¥{{ (resource.pricing.price / 100).toFixed(2) }}
       </div>
       <div v-else class="absolute top-2 right-2 px-2 py-1 bg-green-600 text-white text-sm rounded">
         {{ $t('common.free') }}

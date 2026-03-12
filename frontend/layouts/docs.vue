@@ -12,7 +12,7 @@
             </NuxtLink>
             <span class="text-gray-300 dark:text-gray-600">|</span>
             <NuxtLink to="/docs" class="text-gray-600 dark:text-gray-400 hover:text-primary-600 font-medium">
-              开发者文档
+              {{ $t('docs.nav.title') }}
             </NuxtLink>
           </div>
 
@@ -22,7 +22,7 @@
               <input
                 v-model="searchQuery"
                 type="text"
-                placeholder="搜索文档..."
+                :placeholder="$t('docs.nav.search')"
                 class="w-full px-4 py-2 pl-10 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500"
                 @keyup.enter="performSearch"
               />
@@ -44,7 +44,7 @@
               v-model="selectedVersion"
               class="px-3 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
             >
-              <option value="latest">v1.0.0 (最新)</option>
+              <option value="latest">v1.0.0 ({{ $t('docs.nav.versionLatest') }})</option>
               <option value="0.9">v0.9.x</option>
               <option value="0.8">v0.8.x</option>
             </select>
@@ -64,7 +64,7 @@
 
             <!-- GitHub Link -->
             <a
-              href="https://github.com/azathoth-mc/azathoth"
+              href="https://github.com/MinecraftAzathoth/azathoth"
               target="_blank"
               class="p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
             >
@@ -126,7 +126,7 @@
           @click.stop
         >
           <div class="p-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
-            <span class="font-semibold text-gray-900 dark:text-white">文档导航</span>
+            <span class="font-semibold text-gray-900 dark:text-white">{{ $t('docs.nav.navigation') }}</span>
             <button @click="showMobileSidebar = false" class="text-gray-500">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -169,7 +169,7 @@
         class="hidden xl:block w-64 flex-shrink-0 sticky top-[57px] h-[calc(100vh-57px)] overflow-y-auto p-4"
       >
         <div v-if="toc.length" class="text-sm">
-          <h4 class="font-semibold text-gray-900 dark:text-white mb-3">本页目录</h4>
+          <h4 class="font-semibold text-gray-900 dark:text-white mb-3">{{ $t('docs.nav.toc') }}</h4>
           <ul class="space-y-2">
             <li v-for="item in toc" :key="item.id">
               <a
@@ -188,6 +188,7 @@
 </template>
 
 <script setup lang="ts">
+const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const colorMode = useColorMode()
@@ -198,80 +199,80 @@ const searchQuery = ref('')
 const selectedVersion = ref('latest')
 const toc = ref<{ id: string; text: string; depth: number }[]>([])
 
-const sidebarSections = [
+const sidebarSections = computed(() => [
   {
-    title: '入门',
+    title: t('docs.sidebar.gettingStarted'),
     items: [
-      { to: '/docs', label: '简介' },
-      { to: '/docs/getting-started', label: '快速开始' },
-      { to: '/docs/installation', label: '安装指南' },
-      { to: '/docs/project-structure', label: '项目结构' },
+      { to: '/docs', label: t('docs.sidebar.items.introduction') },
+      { to: '/docs/getting-started', label: t('docs.sidebar.items.quickStart') },
+      { to: '/docs/installation', label: t('docs.sidebar.items.installation') },
+      { to: '/docs/project-structure', label: t('docs.sidebar.items.projectStructure') },
     ],
   },
   {
-    title: '核心概念',
+    title: t('docs.sidebar.coreConcepts'),
     items: [
-      { to: '/docs/core/architecture', label: '架构设计' },
-      { to: '/docs/core/lifecycle', label: '生命周期' },
-      { to: '/docs/core/dependency-injection', label: '依赖注入' },
-      { to: '/docs/core/configuration', label: '配置系统' },
-      { to: '/docs/core/events', label: '事件系统' },
+      { to: '/docs/core/architecture', label: t('docs.sidebar.items.architecture') },
+      { to: '/docs/core/lifecycle', label: t('docs.sidebar.items.lifecycle') },
+      { to: '/docs/core/dependency-injection', label: t('docs.sidebar.items.dependencyInjection') },
+      { to: '/docs/core/configuration', label: t('docs.sidebar.items.configuration') },
+      { to: '/docs/core/events', label: t('docs.sidebar.items.events') },
     ],
   },
   {
-    title: '游戏系统',
+    title: t('docs.sidebar.gameSystems'),
     items: [
-      { to: '/docs/systems/skill', label: '技能系统' },
-      { to: '/docs/systems/dungeon', label: '副本系统' },
-      { to: '/docs/systems/quest', label: '任务系统' },
-      { to: '/docs/systems/item', label: '物品系统' },
-      { to: '/docs/systems/npc', label: 'NPC 系统' },
-      { to: '/docs/systems/ai', label: 'AI 行为树' },
+      { to: '/docs/systems/skill', label: t('docs.sidebar.items.skill') },
+      { to: '/docs/systems/dungeon', label: t('docs.sidebar.items.dungeon') },
+      { to: '/docs/systems/quest', label: t('docs.sidebar.items.quest') },
+      { to: '/docs/systems/item', label: t('docs.sidebar.items.item') },
+      { to: '/docs/systems/npc', label: t('docs.sidebar.items.npc') },
+      { to: '/docs/systems/ai', label: t('docs.sidebar.items.ai') },
     ],
   },
   {
-    title: '网络通信',
+    title: t('docs.sidebar.network'),
     items: [
-      { to: '/docs/network/protocol', label: '协议设计' },
-      { to: '/docs/network/grpc', label: 'gRPC 服务' },
-      { to: '/docs/network/websocket', label: 'WebSocket' },
-      { to: '/docs/network/packet', label: '数据包处理' },
+      { to: '/docs/network/protocol', label: t('docs.sidebar.items.protocol') },
+      { to: '/docs/network/grpc', label: t('docs.sidebar.items.grpc') },
+      { to: '/docs/network/websocket', label: t('docs.sidebar.items.websocket') },
+      { to: '/docs/network/packet', label: t('docs.sidebar.items.packet') },
     ],
   },
   {
-    title: '数据存储',
+    title: t('docs.sidebar.storage'),
     items: [
-      { to: '/docs/storage/database', label: '数据库集成' },
-      { to: '/docs/storage/redis', label: 'Redis 缓存' },
-      { to: '/docs/storage/serialization', label: '序列化' },
+      { to: '/docs/storage/database', label: t('docs.sidebar.items.database') },
+      { to: '/docs/storage/redis', label: t('docs.sidebar.items.redis') },
+      { to: '/docs/storage/serialization', label: t('docs.sidebar.items.serialization') },
     ],
   },
   {
-    title: 'SDK 工具',
+    title: t('docs.sidebar.sdk'),
     items: [
-      { to: '/docs/sdk/gradle-plugin', label: 'Gradle 插件' },
-      { to: '/docs/sdk/cli', label: '命令行工具' },
-      { to: '/docs/sdk/generator', label: '项目生成器' },
+      { to: '/docs/sdk/gradle-plugin', label: t('docs.sidebar.items.gradlePlugin') },
+      { to: '/docs/sdk/cli', label: t('docs.sidebar.items.cli') },
+      { to: '/docs/sdk/generator', label: t('docs.sidebar.items.generator') },
     ],
   },
   {
-    title: '进阶',
+    title: t('docs.sidebar.advanced'),
     items: [
-      { to: '/docs/advanced/testing', label: '测试指南' },
-      { to: '/docs/advanced/performance', label: '性能优化' },
-      { to: '/docs/advanced/debugging', label: '调试技巧' },
-      { to: '/docs/advanced/deployment', label: '部署指南' },
+      { to: '/docs/advanced/testing', label: t('docs.sidebar.items.testing') },
+      { to: '/docs/advanced/performance', label: t('docs.sidebar.items.performance') },
+      { to: '/docs/advanced/debugging', label: t('docs.sidebar.items.debugging') },
+      { to: '/docs/advanced/deployment', label: t('docs.sidebar.items.deployment') },
     ],
   },
   {
-    title: 'API 参考',
+    title: t('docs.sidebar.apiReference'),
     items: [
-      { to: '/docs/api/overview', label: 'API 概览' },
-      { to: '/docs/api/annotations', label: '注解参考' },
-      { to: '/docs/api/interfaces', label: '接口参考' },
+      { to: '/docs/api/overview', label: t('docs.sidebar.items.apiOverview') },
+      { to: '/docs/api/annotations', label: t('docs.sidebar.items.annotations') },
+      { to: '/docs/api/interfaces', label: t('docs.sidebar.items.interfaces') },
     ],
   },
-]
+])
 
 const toggleDarkMode = () => {
   colorMode.preference = isDark.value ? 'light' : 'dark'

@@ -93,12 +93,12 @@
                     </div>
                     <p class="text-gray-600 dark:text-gray-400">{{ review.content }}</p>
                     <div v-if="review.authorReply" class="mt-3 pl-4 border-l-2 border-primary-500">
-                      <p class="text-sm text-gray-500 mb-1">作者回复：</p>
+                      <p class="text-sm text-gray-500 mb-1">{{ $t('market.resource.authorReply') }}：</p>
                       <p class="text-gray-600 dark:text-gray-400">{{ review.authorReply }}</p>
                     </div>
                   </div>
                 </div>
-                <p v-else class="text-gray-500 dark:text-gray-400">暂无评价</p>
+                <p v-else class="text-gray-500 dark:text-gray-400">{{ $t('market.resource.noReviews') }}</p>
               </div>
             </div>
           </div>
@@ -155,14 +155,14 @@
 
           <!-- Info Card -->
           <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 mb-6">
-            <h3 class="font-semibold text-gray-900 dark:text-white mb-4">资源信息</h3>
+            <h3 class="font-semibold text-gray-900 dark:text-white mb-4">{{ $t('market.resource.info') }}</h3>
             <dl class="space-y-3 text-sm">
               <div class="flex justify-between">
                 <dt class="text-gray-500">{{ $t('market.resource.version') }}</dt>
                 <dd class="text-gray-900 dark:text-white">{{ resource.latestVersion }}</dd>
               </div>
               <div class="flex justify-between">
-                <dt class="text-gray-500">最低 API</dt>
+                <dt class="text-gray-500">{{ $t('market.resource.minApi') }}</dt>
                 <dd class="text-gray-900 dark:text-white">{{ resource.minApiVersion }}</dd>
               </div>
               <div class="flex justify-between">
@@ -174,7 +174,7 @@
 
           <!-- Tags -->
           <div v-if="resource.tags.length" class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
-            <h3 class="font-semibold text-gray-900 dark:text-white mb-4">标签</h3>
+            <h3 class="font-semibold text-gray-900 dark:text-white mb-4">{{ $t('market.resource.tags') }}</h3>
             <div class="flex flex-wrap gap-2">
               <NuxtLink
                 v-for="tag in resource.tags"
@@ -192,12 +192,13 @@
 
     <!-- Not Found -->
     <div v-else class="text-center py-20">
-      <p class="text-gray-500 dark:text-gray-400">资源不存在</p>
+      <p class="text-gray-500 dark:text-gray-400">{{ $t('market.resource.notFound') }}</p>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { marked } from 'marked'
 import type { MarketResource, ResourceReview } from '~/types'
 
 const { t } = useI18n()
@@ -210,14 +211,14 @@ const reviews = ref<ResourceReview[]>([])
 const activeTab = ref('description')
 
 const tabs = computed(() => [
-  { id: 'description', label: '介绍' },
+  { id: 'description', label: t('market.resource.description') },
   { id: 'changelog', label: t('market.resource.changelog') },
   { id: 'reviews', label: `${t('market.resource.reviews')} (${resource.value?.reviewCount || 0})` },
 ])
 
 const renderedDescription = computed(() => {
-  // In real app, use markdown renderer
-  return resource.value?.description.replace(/\n/g, '<br>') || ''
+  if (!resource.value?.description) return ''
+  return marked.parse(resource.value.description) as string
 })
 
 const formatDate = (dateStr: string) => {
@@ -231,13 +232,62 @@ const formatNumber = (num: number) => {
 }
 
 const handleDownload = async () => {
-  // TODO: Implement download
-  alert('下载功能开发中')
+  if (!resource.value) return
+  try {
+    const { apiBase } = useRuntimeConfig().public
+    const authStore = useAuthStore()
+    const headers: Record<string, string> = {}
+    if (authStore.token?.accessToken) {
+      headers.Authorization = `Bearer ${authStore.token.accessToken}`
+    }
+
+    const result = await $fetch<{
+      success: boolean
+      downloadUrl?: string
+      error?: { message: string }
+    }>(`${apiBase}/market/resources/${resource.value.resourceId}/download`, {
+      headers,
+    })
+
+    if (result.success && result.downloadUrl) {
+      window.location.href = result.downloadUrl
+    } else {
+      alert(result.error?.message || t('market.resource.downloadError'))
+    }
+  } catch (error: any) {
+    alert(error.message || t('market.resource.downloadError'))
+  }
 }
 
 const handlePurchase = async () => {
-  // TODO: Implement purchase
-  alert('购买功能开发中')
+  const authStore = useAuthStore()
+  if (!authStore.isAuthenticated) {
+    navigateTo(`/auth/login?redirect=${encodeURIComponent(route.fullPath)}`)
+    return
+  }
+  if (!resource.value) return
+
+  try {
+    const { apiBase } = useRuntimeConfig().public
+    const result = await $fetch<{
+      success: boolean
+      paymentUrl?: string
+      error?: { message: string }
+    }>(`${apiBase}/market/resources/${resource.value.resourceId}/purchase`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${authStore.token!.accessToken}`,
+      },
+    })
+
+    if (result.success && result.paymentUrl) {
+      window.location.href = result.paymentUrl
+    } else {
+      alert(result.error?.message || t('market.resource.purchaseError'))
+    }
+  } catch (error: any) {
+    alert(error.message || t('market.resource.purchaseError'))
+  }
 }
 
 onMounted(async () => {

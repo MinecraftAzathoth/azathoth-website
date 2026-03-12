@@ -7,6 +7,14 @@ interface AuthState {
   loading: boolean
 }
 
+/**
+ * 获取 API 基础 URL
+ */
+function getApiBase(): string {
+  const config = useRuntimeConfig()
+  return config.public.apiBase as string || '/api'
+}
+
 export const useAuthStore = defineStore('auth', {
   state: (): AuthState => ({
     user: null,
@@ -24,7 +32,7 @@ export const useAuthStore = defineStore('auth', {
     async login(username: string, password: string, remember: boolean = false) {
       this.loading = true
       try {
-        const result = await $fetch<AuthResult>('/api/auth/login', {
+        const result = await $fetch<AuthResult>(`${getApiBase()}/auth/login`, {
           method: 'POST',
           body: { username, password, remember },
         })
@@ -46,7 +54,7 @@ export const useAuthStore = defineStore('auth', {
     async register(username: string, email: string, password: string, inviteCode?: string) {
       this.loading = true
       try {
-        const result = await $fetch<AuthResult>('/api/auth/register', {
+        const result = await $fetch<AuthResult>(`${getApiBase()}/auth/register`, {
           method: 'POST',
           body: { username, email, password, inviteCode },
         })
@@ -68,7 +76,7 @@ export const useAuthStore = defineStore('auth', {
     async logout() {
       if (this.token) {
         try {
-          await $fetch('/api/auth/logout', {
+          await $fetch(`${getApiBase()}/auth/logout`, {
             method: 'POST',
             headers: {
               Authorization: `Bearer ${this.token.accessToken}`,
@@ -87,7 +95,7 @@ export const useAuthStore = defineStore('auth', {
       if (!this.token?.refreshToken) return false
 
       try {
-        const result = await $fetch<AuthResult>('/api/auth/refresh', {
+        const result = await $fetch<AuthResult>(`${getApiBase()}/auth/refresh`, {
           method: 'POST',
           body: { refreshToken: this.token.refreshToken },
         })
@@ -108,7 +116,7 @@ export const useAuthStore = defineStore('auth', {
       if (!this.token) return false
 
       try {
-        const result = await $fetch<{ success: boolean; user?: UserInfo }>('/api/auth/validate', {
+        const result = await $fetch<{ success: boolean; user?: UserInfo }>(`${getApiBase()}/auth/validate`, {
           headers: {
             Authorization: `Bearer ${this.token.accessToken}`,
           },
