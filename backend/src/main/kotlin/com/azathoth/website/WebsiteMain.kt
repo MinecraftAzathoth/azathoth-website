@@ -55,6 +55,7 @@ fun Application.configurePlugins() {
     }
 
     // CORS
+    val corsHosts = environment.config.property("cors.allowedHosts").getString()
     install(CORS) {
         allowMethod(HttpMethod.Options)
         allowMethod(HttpMethod.Get)
@@ -64,7 +65,13 @@ fun Application.configurePlugins() {
         allowMethod(HttpMethod.Delete)
         allowHeader(HttpHeaders.Authorization)
         allowHeader(HttpHeaders.ContentType)
-        anyHost()
+
+        corsHosts.split(",").map { it.trim() }.filter { it.isNotEmpty() }.forEach { host ->
+            allowHost(host, schemes = listOf("https"))
+        }
+        // 本地开发
+        allowHost("localhost:3003", schemes = listOf("http"))
+        allowHost("localhost:8080", schemes = listOf("http"))
     }
 
     // 错误处理

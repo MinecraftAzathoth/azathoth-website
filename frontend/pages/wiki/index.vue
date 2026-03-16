@@ -30,7 +30,7 @@
     <div class="prose dark:prose-invert max-w-none">
       <h2>{{ $t('wiki.index.quickStart') }}</h2>
       <p>{{ $t('wiki.index.baseUrlDesc') }}</p>
-      <pre><code>https://api.azathoth.dev/v1</code></pre>
+      <pre><code>https://www.mcwar.cn/api/v1</code></pre>
 
       <h3>{{ $t('wiki.index.authentication') }}</h3>
       <p>{{ $t('wiki.index.authDesc') }}</p>

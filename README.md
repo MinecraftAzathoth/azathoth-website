@@ -65,6 +65,8 @@ npm run dev
 
 默认运行在 `http://localhost:3000`，API 代理到 `http://localhost:8080/api`。
 
+生产环境域名：`https://www.mcwar.cn`，API 地址：`https://www.mcwar.cn/api`。
+
 ### 后端
 
 ```bash
