@@ -25,6 +25,9 @@ JVM_OPTS="-Xms512m -Xmx1024m \
 # JAR 文件名
 JAR_NAME="azathoth-website-backend.jar"
 
+# 服务端口
+export PORT=8083
+
 # ============================================
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -41,6 +44,14 @@ if [ ! -f "$JAR_PATH" ]; then
     echo "[ERROR] 找不到 JAR: $JAR_PATH"
     echo "请先执行 ./gradlew buildFatJar"
     exit 1
+fi
+
+# 自动杀掉占用端口的旧进程
+OLD_PID=$(lsof -ti :$PORT 2>/dev/null)
+if [ -n "$OLD_PID" ]; then
+    echo "[INFO] 端口 $PORT 被占用 (PID: $OLD_PID)，正在终止..."
+    kill -9 $OLD_PID
+    sleep 1
 fi
 
 echo "[INFO] JAVA: $JAVA_BIN"

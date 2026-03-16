@@ -71,7 +71,7 @@ fun Application.configurePlugins() {
         }
         // 本地开发
         allowHost("localhost:3003", schemes = listOf("http"))
-        allowHost("localhost:8080", schemes = listOf("http"))
+        allowHost("localhost:8083", schemes = listOf("http"))
     }
 
     // 错误处理
